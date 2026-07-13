@@ -1,0 +1,5 @@
+# wyred-docs toolchain — installed ONLY into the git-ignored .venv/ (see
+# README.md). Matches the gwz-cli site's conventions (mkdocs + material theme).
+# The doc-test runner itself is pure standard library and needs nothing here.
+mkdocs>=1.5
+mkdocs-material>=9.5

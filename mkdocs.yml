@@ -1,0 +1,68 @@
+site_name: wyred
+site_description: >-
+  wyred — declarative electronics design. Product documentation, aggregated
+  from the wyred workspace at build time. Never normative: the contract and
+  the per-member convention docs are the sources of truth.
+
+# docs_dir holds this site's own pages plus the collected member docs
+# (tools/collect.py writes site-src/members/<member>/ before every build).
+docs_dir: site-src
+
+# Theme + extensions match the gwz-cli site's conventions
+# (https://owebeeone.github.io/gwz-cli/). Note: content.action.edit / repo_url
+# are deliberately omitted — a single site-wide edit target is wrong for the
+# aggregated member pages, which must be edited in their home repos. The
+# per-page provenance header carries the correct "edit THERE" pointer instead.
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+# Nav per WyredPlanDocs Phase 2 (2.1-2.5), plus the Reference hub for the
+# per-member docs aggregated by tools/collect.py (Phase 1.3).
+nav:
+  - Home: index.md
+  - Getting started: getting-started/index.md
+  - Tutorials:
+      - "Authoring I — the declarative surface": tutorials/declarative-surface.md
+      - "Authoring II — allocation & lifecycle": tutorials/allocation-lifecycle.md
+  - Workflow guide: workflow/index.md
+  - Concepts & glossary: concepts/index.md
+  - Reference: reference/index.md
