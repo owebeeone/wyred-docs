@@ -35,9 +35,9 @@ to the page, never to the contract.
 
 - **[How to read the schemas](reading-the-schemas.md)** — the draft-2020-12
   subset the schemas use, the shared `$defs` library and the two `$ref` styles,
-  the `x-wyred-contract` stamp and the `/v0/` versioning axis, and the
+  the `x-wyred-contract` stamp and the `/v1/` versioning axis, and the
   descriptive-of-goldens discipline (the `Fn` findings).
-- **[The artifact-kind index](artifact-kinds.md)** — the eleven JSON artifact
+- **[The artifact-kind index](artifact-kinds.md)** — the fourteen JSON artifact
   kinds, each mapped to its file suffix, its schema, its `EMIT_CONTRACT.md`
   section, and a golden you can open and validate. (Plus the raw `.cir` deck,
   which carries no schema by design.)
@@ -51,11 +51,11 @@ Validate the whole golden corpus against the schemas:
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 tools/validate.py
-114/114 valid
-# expect: 114/114 valid
+150/150 valid
+# expect: 150/150 valid
 ```
 
-The census size (114 here) is not a number to memorize — it is however many
+The census size (150 here) is not a number to memorize — it is however many
 `*.json` files the validator globs under `goldens/ga019/`. See the
 [artifact-kind index](artifact-kinds.md) for how it is composed and the one
 sanctioned event that grew it.

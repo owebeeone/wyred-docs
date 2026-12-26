@@ -16,7 +16,7 @@ defined by its schema file; the one-sentence purpose and the emitting producer
 of each are in `EMIT_CONTRACT.md` Part E (and Parts A–C for the core three).
 This table points at those sources — it does not restate them.
 
-## The eleven kinds
+## The fourteen kinds
 
 | kind | file suffix | schema | specified in | example golden |
 |---|---|---|---|---|
@@ -31,6 +31,9 @@ This table points at those sources — it does not restate them.
 | `pinmapdiff` | `*.pinmapdiff.json` | `schemas/pinmapdiff.schema.json` | Part E | `goldens/ga019/watchy_v1_draft_btn3.pinmapdiff.json` |
 | `lifecycle` | `*.lifecycle.json` | `schemas/lifecycle.schema.json` | Part E | `goldens/ga019/watchy_v1_revb.lifecycle.json` |
 | `cir` | `*.cir.json` | `schemas/cir.schema.json` | Part E | `goldens/ga019/intent_10_spice_divider.cir.json` |
+| `numbers` | `*.numbers.json` | `schemas/numbers.schema.json` | Part E | `goldens/ga019/intent_01_sensor_node.numbers.json` |
+| `lock` | `*.lock.json` | `schemas/lock.schema.json` | Part E | `goldens/ga019/intent_01_sensor_node.lock.json` |
+| `problems` | `*.problems.json` | `schemas/problems.schema.json` | Part E | `goldens/ga019/intent_03_addr_collision.problems.json` |
 
 The list of kinds is not hand-maintained truth — it is whatever
 `schemas/*.schema.json` exists. Enumerate it straight from the directory:
@@ -46,8 +49,11 @@ connlock
 l1
 l2
 lifecycle
+lock
+numbers
 pinmap
 pinmapdiff
+problems
 records
 # expect: pinmapdiff
 ```

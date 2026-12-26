@@ -40,8 +40,8 @@ Read a schema top-down and four things orient you before any field:
 | position | what it tells you |
 |---|---|
 | `$schema` | `https://json-schema.org/draft/2020-12/schema` — it is standard draft 2020-12. |
-| `$id` | `https://wyred.dev/contract/v0/<kind>.schema.json` — a stable namespace, **not** a URL that must resolve. The `/v0/` segment is the breaking-change axis. |
-| `x-wyred-contract` | the version stamp: `{"contract": "v3-ga019", "schema_rev": 0}`. |
+| `$id` | `https://wyred.dev/contract/v1/<kind>.schema.json` — a stable namespace, **not** a URL that must resolve. The `/v1/` segment is the breaking-change axis. |
+| `x-wyred-contract` | the version stamp: `{"contract": "v4-ga019", "schema_rev": 0}`. |
 | `title` / `description` | the human title, and a `description` that records the extraction provenance — **which producer function emits this shape** (e.g. `schema.to_json`), the emit-only-when-set optionality, the open-vs-closed vocabularies, and the `Fn` findings that apply. |
 
 Then the body is ordinary draft-2020-12: `type`, `required`, `properties`,
@@ -53,9 +53,9 @@ Reveal the top-level shape of a schema without opening an editor:
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 -c 'import json; s=json.load(open("schemas/l2.schema.json")); print("required:", s["required"]); print("defs:", sorted(s["$defs"]))'
-required: ['components', 'nets', 'escalations', 'invariants']
+required: ['release', 'components', 'nets', 'escalations', 'invariants']
 defs: ['attrs', 'component', 'invariant', 'net', 'node', 'terminal']
-# expect: required: ['components', 'nets', 'escalations', 'invariants']
+# expect: required: ['release', 'components', 'nets', 'escalations', 'invariants']
 ```
 
 ## The shared `$defs` library and the two `$ref` styles
@@ -100,13 +100,13 @@ Read the version stamp straight off a schema:
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 -c 'import json; print(json.load(open("schemas/l1.schema.json"))["x-wyred-contract"])'
-{'contract': 'v3-ga019', 'schema_rev': 0}
-# expect: v3-ga019
+{'contract': 'v4-ga019', 'schema_rev': 0}
+# expect: v4-ga019
 ```
 
 `contract` names the `EMIT_CONTRACT.md` version the schema set was extracted
 from, qualified by the golden corpus it describes; `schema_rev` increments on a
-ratified assertion change that is not a contract bump; the `/v0/` in `$id` moves
+ratified assertion change that is not a contract bump; the `/v1/` in `$id` moves
 only on a backward-incompatible break. The full convention is
 `EMIT_CONTRACT.md` Part E, "Schema stamping & versioning convention" — its
 mechanical enforcement (stamp present, consistent across siblings) is
@@ -138,7 +138,7 @@ $ python3 tools/validate.py --file goldens/ga019/intent_01_sensor_node.l1.json
 That the schemas are descriptive of the goldens is not a claim to take on
 faith — it is an oracle. `tests/run_schema_tests.py` drives `validate.py` as a
 subprocess to assert two things: the pristine golden tree validates
-(`114/114 valid`, exit 0), and every committed mutation fixture under
+(`150/150 valid`, exit 0), and every committed mutation fixture under
 `tests/fixtures/` is **rejected** at its expected JSON pointer and keyword. A
 golden hand-edited to pass, or a schema loosened so a mutant slips through,
 turns this run red.
@@ -146,7 +146,7 @@ turns this run red.
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 tests/run_schema_tests.py
-PASS pristine: 114/114 valid, exit 0
+PASS pristine: 150/150 valid, exit 0
 SCHEMA TESTS: PASS (0 failure(s))
 # expect: SCHEMA TESTS: PASS
 ```

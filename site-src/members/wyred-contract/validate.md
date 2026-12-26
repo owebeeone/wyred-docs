@@ -87,8 +87,8 @@ Validate the default golden tree against the default schemas:
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 tools/validate.py
-114/114 valid
-# expect: 114/114 valid
+150/150 valid
+# expect: 150/150 valid
 ```
 
 Also enforce the canonical serialization:
@@ -96,9 +96,9 @@ Also enforce the canonical serialization:
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 tools/validate.py --canonical
-114/114 valid
-114/114 canonical
-# expect: 114/114 canonical
+150/150 valid
+150/150 canonical
+# expect: 150/150 canonical
 ```
 
 Validate one file (kind inferred from the name):
@@ -116,8 +116,8 @@ flags):
 <!-- cwd: wyred-contract -->
 ```console
 $ python3 tools/validate.py --schemas schemas --tree goldens/ga019
-114/114 valid
-# expect: 114/114 valid
+150/150 valid
+# expect: 150/150 valid
 ```
 
 ### A validation failure (exit 1)
